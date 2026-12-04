@@ -9,7 +9,7 @@ import type {
   YouTubeVideoItem,
 } from '@/types/ultron';
 
-const MODEL_NAME = 'gemini-2.0-flash';
+const MODEL_NAME = 'gemini-3.8-flash';
 
 function getClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
