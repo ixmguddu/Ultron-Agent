@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #f4f4f6;
+  --ultron-red: #ff3046;
+  --ultron-cyan: #00f0ff;
+  --font-space-grotesk: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-orbitron: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ultron-red: var(--ultron-red);
+  --color-ultron-cyan: var(--ultron-cyan);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-display: var(--font-orbitron);
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #f4f4f6;
+  overflow-x: hidden;
+}
+
+/* Futuristic HUD grid & subtle scanline backdrop */
+.ultron-grid {
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 48, 70, 0.12), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(0, 240, 255, 0.08), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+.glow-red {
+  box-shadow: 0 0 24px rgba(255, 48, 70, 0.45), inset 0 0 14px rgba(255, 48, 70, 0.25);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.35), inset 0 0 12px rgba(0, 240, 255, 0.18);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 16px rgba(255, 48, 70, 0.7);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.7);
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(0.98);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverse 12s linear infinite;
+}
+
+.animate-core-pulse {
+  animation: corePulse 2.4s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 48, 70, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 70, 0.65);
+}
